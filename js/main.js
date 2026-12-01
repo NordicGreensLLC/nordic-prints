@@ -24,17 +24,17 @@ function frame(){requestAnimationFrame(frame);if(!vis)return;
   x.clearRect(0,0,W,H);
   // drifting fine layer lines
   t+=.25;x.lineWidth=1*dpr;
-  for(let y=(t%(6*dpr));y<H;y+=6*dpr){x.strokeStyle='rgba(91,140,255,0.035)';x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();}
+  for(let y=(t%(6*dpr));y<H;y+=6*dpr){x.strokeStyle='rgba(116,253,239,0.035)';x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();}
   // completed layers (stacked offset)
-  for(let l=0;l<layer;l++){const p=path(s,ox,oy-l*3*dpr,l*0.012);x.strokeStyle=`rgba(91,140,255,${0.08+l*0.03})`;x.lineWidth=1.4*dpr;x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.stroke();}
+  for(let l=0;l<layer;l++){const p=path(s,ox,oy-l*3*dpr,l*0.012);x.strokeStyle=`rgba(116,253,239,${0.08+l*0.03})`;x.lineWidth=1.4*dpr;x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.stroke();}
   // current layer in progress
   const p=path(s,ox,oy-layer*3*dpr,layer*0.012);
-  x.strokeStyle='rgba(160,195,255,0.6)';x.lineWidth=2*dpr;x.beginPath();x.moveTo(...p[0]);
+  x.strokeStyle='rgba(180,255,248,0.55)';x.lineWidth=2*dpr;x.beginPath();x.moveTo(...p[0]);
   for(let i=1;i<=seg;i++)x.lineTo(...p[i%p.length]);
   const a=p[seg%p.length],b=p[(seg+1)%p.length];const hx=a[0]+(b[0]-a[0])*prog,hy=a[1]+(b[1]-a[1])*prog;x.lineTo(hx,hy);x.stroke();
   // toolhead glow
-  const g=x.createRadialGradient(hx,hy,0,hx,hy,26*dpr);g.addColorStop(0,'rgba(200,220,255,.9)');g.addColorStop(.2,'rgba(91,140,255,.45)');g.addColorStop(1,'rgba(91,140,255,0)');x.fillStyle=g;x.beginPath();x.arc(hx,hy,26*dpr,0,7);x.fill();
-  x.strokeStyle='rgba(91,140,255,.12)';x.lineWidth=1*dpr;x.beginPath();x.moveTo(hx,0);x.lineTo(hx,H);x.moveTo(0,hy);x.lineTo(W,hy);x.stroke();
+  const g=x.createRadialGradient(hx,hy,0,hx,hy,26*dpr);g.addColorStop(0,'rgba(200,255,250,.9)');g.addColorStop(.2,'rgba(116,253,239,.45)');g.addColorStop(1,'rgba(116,253,239,0)');x.fillStyle=g;x.beginPath();x.arc(hx,hy,26*dpr,0,7);x.fill();
+  x.strokeStyle='rgba(116,253,239,.12)';x.lineWidth=1*dpr;x.beginPath();x.moveTo(hx,0);x.lineTo(hx,H);x.moveTo(0,hy);x.lineTo(W,hy);x.stroke();
   const len=Math.hypot(b[0]-a[0],b[1]-a[1]);prog+=(2.2*dpr)/len;
   if(prog>=1){prog=0;seg++;if(seg>=p.length){seg=0;layer++;if(layer>maxLayers)layer=0;}}
 }
